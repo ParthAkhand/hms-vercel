@@ -1,0 +1,36 @@
+@import "lenis/dist/lenis.css";
+@import "../styles/motion.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --fs-xl: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    --fs-2xl: clamp(2rem, 1.2rem + 3.6vw, 3.5rem);
+    --fs-3xl: clamp(2.5rem, 1.3rem + 5.2vw, 5.25rem);
+  }
+  html {
+    scroll-padding-top: calc(var(--header-h) + var(--bar-h));
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    margin: 0;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { @apply font-display; font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+  h1 { font-size: var(--fs-3xl); }
+  h2 { font-size: var(--fs-2xl); }
+  :focus-visible { outline: 2px solid rgb(var(--c-focus)); outline-offset: 3px; }
+  ::selection { background: rgb(var(--c-accent)); color: rgb(var(--c-accent-ink)); }
+  img { max-width: 100%; height: auto; }
+  [aria-disabled="true"] { cursor: not-allowed; }
+}
+
+@layer utilities {
+  .btn-secondary { border: 1px solid transparent; background: rgb(var(--c-glow-a)); color: rgb(var(--c-ink)); }
+  .fs-xl { font-size: var(--fs-xl); }
+  .fs-2xl { font-size: var(--fs-2xl); }
+  .fs-3xl { font-size: var(--fs-3xl); }
+}

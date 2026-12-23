@@ -1,0 +1,221 @@
+/* Hero stage. Only transform and opacity animate. Pinned mode = html.motion on a viewport at least 560px tall. */
+.hero { --p: 0; --lit: 0; position: relative; }
+.hero-frame {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: clamp(1.5rem, 5vw, 4rem);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+.hero-s1 { grid-column: 1 / span 5; grid-row: 1; align-self: center; }
+.hero-shield { grid-column: 6 / -1; grid-row: 1; }
+.hero-s2 { grid-column: 1 / span 5; grid-row: 2; align-self: center; }
+.hero-map { grid-column: 6 / -1; grid-row: 2; }
+@media (max-width: 1023px) {
+  .hero-s1, .hero-s2, .hero-shield, .hero-map { grid-column: 1 / -1; }
+  .hero-shield { grid-row: 1; }
+  .hero-s1 { grid-row: 2; }
+  .hero-map { grid-row: 3; }
+  .hero-s2 { grid-row: 4; }
+}
+
+.hero-h1 { font-size: clamp(2.25rem, 0.9rem + 4.2vw, 4.5rem); line-height: 1.02; }
+.hero-lead { margin-top: 1.25rem; max-width: 34ch; font-size: 1.125rem; line-height: 1.5; color: rgb(var(--c-muted)); }
+.hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-s2-title { font-size: clamp(2rem, 1rem + 3vw, 3.5rem); }
+
+/* Plates: size containers so the mark, the map and its labels scale with their cell. */
+.hero-plate { position: relative; container-type: size; width: 100%; }
+.hero-shield .hero-plate { height: clamp(260px, 42vw, 480px); }
+.hero-map .hero-plate { height: clamp(320px, 48vw, 620px); }
+.hero-glow { position: absolute; inset: -8% -4%; pointer-events: none; --ga: 0.35; }
+.hero-glow i { position: absolute; border-radius: 9999px; animation: hero-drift 18s ease-in-out infinite alternate; }
+.hero-glow i:nth-child(1) { left: 5%; top: 10%; width: 75%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(var(--c-glow-a) / var(--ga)), transparent); }
+.hero-glow i:nth-child(2) { right: 0; bottom: 5%; width: 55%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(var(--c-glow-b) / calc(var(--ga) * 0.6)), transparent); animation-duration: 24s; animation-direction: alternate-reverse; }
+@keyframes hero-drift { from { transform: translate3d(-3%, -2%, 0); } to { transform: translate3d(4%, 3%, 0); } }
+
+/* The logo file is 780.27 x 131.39; this box shows its left 240 units (wings and shield) and crops the wordmark. */
+.hero-logo {
+  position: absolute; inset: 0; margin: auto;
+  width: min(80cqw, calc(80cqh * 240 / 131.39)); aspect-ratio: 240 / 131.39; height: auto;
+  object-fit: cover; object-position: left center;
+}
+
+.hero-mapframe {
+  position: absolute; inset: 0; margin: auto;
+  width: min(92cqw, calc(94cqh * var(--map-aspect))); aspect-ratio: var(--map-aspect); height: auto;
+}
+.hero-mapframe svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero-outline { fill: rgb(var(--c-raised2)); stroke: rgb(var(--c-p-a)); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-dot { fill: rgb(var(--c-p-hot)); stroke: rgb(var(--c-p-ring)); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+.hero-counters { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; }
+.hero-counters > div { display: flex; flex-direction: column-reverse; gap: 0.375rem; }
+.hero-counters dt { font-size: 0.875rem; color: rgb(var(--c-muted)); }
+.hero-counters dd { margin: 0; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.25rem); line-height: 1; letter-spacing: -0.03em; font-weight: 300; color: rgb(var(--c-award)); }
+.hero-counters-note { margin-top: 0.75rem; }
+
+.hero-chips { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.hero-chips li { border: 1px solid rgb(var(--c-line-strong)); border-radius: 9999px; padding: 0.25rem 0.625rem; font-size: 0.8125rem; line-height: 1.2; transition: opacity 0.4s var(--ease); }
+@media (min-width: 1024px) {
+  .hero[data-three="on"] .hero-chips { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+}
+
+/* Pinned mode. */
+@media (min-height: 560px) {
+  html.motion .hero-track { height: 260svh; }
+  html.motion .hero-frame {
+    position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); height: calc(100dvh - var(--header-h));
+    grid-template-rows: minmax(0, 1fr); row-gap: 0; padding-block: 1.25rem; overflow: hidden;
+  }
+  html.motion .hero-s1, html.motion .hero-s2 { grid-row: 1; }
+  html.motion .hero-shield, html.motion .hero-map { grid-row: 1; min-height: 0; }
+  html.motion .hero-plate { height: 100%; }
+  /* Mark to map: translate and opacity only. No scaling, so the vectors never soften. */
+  html.motion .hero-shield { --t: clamp(0, calc((var(--p) - 0.32) / 0.14), 1); opacity: calc(1 - var(--t)); transform: translateY(calc(var(--t) * -32px)); }
+  html.motion .hero-map { --t: clamp(0, calc((var(--p) - 0.42) / 0.14), 1); opacity: var(--t); transform: translateY(calc((1 - var(--t)) * 32px)); pointer-events: none; }
+  html.motion .hero-dot { opacity: calc(0.25 + 0.75 * clamp(0, calc(var(--lit) - var(--i)), 1)); transition: opacity 0.4s var(--ease); }
+
+  html.motion .hero-s1 { --o: clamp(0, calc((0.58 - var(--p)) / 0.06), 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * -24px)); }
+  html.motion .hero-s2 { --o: clamp(0, calc((var(--p) - 0.58) / 0.06), 1); opacity: var(--o); transform: translateY(calc((1 - var(--o)) * 24px)); }
+  html.motion .hero[data-stage="2"] .hero-s1,
+  html.motion .hero[data-stage="0"] .hero-s1,
+  html.motion .hero:not([data-stage="2"]) .hero-s2 { visibility: hidden; }
+  html.motion .hero-chips li { opacity: clamp(0, calc(var(--lit) - var(--i)), 1); }
+}
+/* Stacked: the text row takes what its content needs and the graphic gets the rest, so text never overlaps the map or clips. */
+@media (min-height: 560px) and (max-width: 1023px) {
+  html.motion .hero-frame { grid-template-rows: minmax(0, 1fr) auto; row-gap: 0.75rem; }
+  html.motion .hero-shield, html.motion .hero-map { grid-row: 1; }
+  html.motion .hero-s1, html.motion .hero-s2 { grid-row: 2; }
+}
+/* Pinned phones: compact type, counters in one row and small chips, to leave the graphic enough height. */
+@media (min-height: 560px) and (max-width: 767px) {
+  html.motion .hero-frame { row-gap: 0.5rem; padding-block: 0.75rem; }
+  html.motion .hero-h1 { font-size: 2rem; }
+  html.motion .hero-lead { margin-top: 0.75rem; font-size: 1rem; line-height: 1.45; }
+  html.motion .hero-actions { margin-top: 1rem; }
+  html.motion .hero-s2-title { font-size: 1.625rem; }
+  html.motion .hero-counters { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  html.motion .hero-counters > div { gap: 0.25rem; justify-content: flex-end; }
+  html.motion .hero-counters dt { font-size: 0.75rem; line-height: 1.25; }
+  html.motion .hero-counters dd { font-size: 1.75rem; }
+  html.motion .hero-counters-note { margin-top: 0.25rem; }
+  html.motion .hero-chips { margin-top: 0.5rem; gap: 0.25rem; }
+  html.motion .hero-chips li { padding: 0.125rem 0.4375rem; font-size: 0.6875rem; }
+}
+/* Touch devices also skip the drift: it forces a composite every frame. */
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .hero-glow i { animation: none; }
+}
+
+/* 3D stage (Hero3D + scene.ts). Timings mirror timeline.ts. */
+.hero-3d { display: none; }
+@media (min-height: 560px) {
+  /* Hide the static graphics before three.js arrives, so the logo does not flash and then fade in again. */
+  html.motion .hero:not([data-three="off"]) :is(.hero-shield, .hero-map) { visibility: hidden; }
+
+  html.motion .hero[data-three="on"] .hero-track { height: 520svh; }
+  html.motion .hero[data-three="on"] .hero-3d { display: block; position: absolute; inset: 0; pointer-events: none; }
+  html.motion .hero[data-three="on"] :is(.hero-s1, .hero-s2) { position: relative; z-index: 1; }
+  html.motion .hero[data-three="on"] .hero-s1 { --o: clamp(0, calc((0.11 - var(--p)) / 0.05), 1); }
+  html.motion .hero[data-three="on"] .hero-s2 { --o: clamp(0, calc((var(--p) - 0.71) / 0.06), 1); }
+}
+.hero-3d-canvas, .hero-3d-labels { position: absolute; inset: 0; }
+.hero-3d-labels { container-type: size; }
+
+/* Network map (NetworkMap.tsx), desktop only. Its frame is sized in container units and everything inside scales from the frame height:
+   28 design px = 1em, so the cards keep the proportions of the approved image. */
+.hm { display: none; }
+@media (min-width: 1024px) {
+  .hm { display: block; position: absolute; inset: 0; margin: auto; width: min(96cqw, calc(96cqh * var(--r))); aspect-ratio: var(--r); container-type: size; }
+  html.motion .hero[data-three="on"] .hero-s2 { display: none; }
+}
+.hm svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hm-outline { fill: none; stroke: rgb(var(--c-p-a)); stroke-width: 3.6; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgb(var(--c-p-a) / 0.4)); }
+.hm-borders path { fill: none; stroke: rgb(150 196 168 / 0.3); stroke-width: 1.6; stroke-linejoin: round; }
+.hm-outline, .hm-borders { opacity: 0; transition: opacity 0.5s var(--ease); }
+.hero-3d-labels[data-on] :is(.hm-outline, .hm-borders) { opacity: 1; }
+.hm-leader { fill: none; stroke: rgb(var(--c-p-a) / 0.8); stroke-width: 2; stroke-linejoin: round; }
+.hm-ring { fill: none; stroke: rgb(var(--c-p-a)); stroke-width: 3; stroke-opacity: 0.85; }
+.hm-title, .hm-card { font-size: calc(100cqh * 28 / 1575); }
+.hm-title { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; }
+.hm-title b { display: block; font-size: 1.75em; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(var(--c-p-a)); }
+.hm-title span { display: block; margin-top: 0.5em; font-size: 1.35em; color: rgb(var(--c-ink) / 0.85); }
+.hm-card {
+  position: absolute; box-sizing: border-box; padding: 1.15em 0.9em 0 1.2em; color: rgb(var(--c-ink));
+  border: 0.07em solid rgb(var(--c-p-a) / 0.3); border-radius: 0.9em;
+  background: linear-gradient(160deg, rgb(24 41 32 / 0.88), rgb(14 26 20 / 0.92)); box-shadow: 0 0.6em 1.6em rgb(0 0 0 / 0.28);
+}
+.hm-card h3 { margin: 0; font-size: 0.96em; font-weight: 600; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--c-p-a)); }
+.hm-card ul { list-style: none; margin: 0.57em 0 0; padding: 0; }
+.hm-card li { position: relative; padding-left: 1em; white-space: nowrap; }
+.hm-card li::before { content: ""; position: absolute; left: 0; top: 0.94em; width: 0.36em; height: 0.36em; margin-top: -0.18em; border-radius: 50%; background: rgb(var(--c-p-a)); }
+.hm-card li span { display: block; font-size: 1.12em; line-height: 1.68em; }
+.hm-card li small { display: block; margin-top: -0.1em; font-size: 0.8em; line-height: 1.65; color: rgb(var(--c-muted)); }
+.hm-sep { display: inline-block; width: 0.28em; height: 0.28em; margin: 0 0.6em; vertical-align: middle; border-radius: 50%; background: rgb(var(--c-p-a)); }
+/* Reveal at scroll: the dot lights, its leader draws out of the card and the card fades in as the first of its cities lights. */
+.hm-dot, .hm-card, .hm-title { opacity: clamp(0, calc(var(--lit) - var(--i, 0)), 1); transition: opacity 0.4s var(--ease); }
+.hm-leader { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, calc(var(--lit) - var(--i)), 1)); transition: stroke-dashoffset 0.8s var(--ease); }
+/* Service panels: each part enters on its own delay (--d) once the logo has mostly moved out of the way, and leaves together. */
+.hero-3d-services, .hero-3d-services ul { list-style: none; margin: 0; padding: 0; }
+.hero-3d-services > li { position: absolute; left: clamp(1.25rem, 4vw, 2.5rem); top: 50%; width: min(29rem, 40%); transform: translateY(-50%); }
+.hero-3d-services > li[data-side="right"] { left: auto; right: clamp(1.25rem, 4vw, 2.5rem); }
+.hero-3d-services [data-rise] { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.s3-ghost {
+  position: absolute; right: 0; bottom: calc(100% - 2.5rem); z-index: -1;
+  font-family: var(--font-mono), ui-monospace, monospace; font-weight: 400; font-size: clamp(7rem, 4rem + 9vw, 15rem); line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgb(var(--c-award) / 0.35);
+  opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.hero-3d-services h2 { font-size: clamp(2.5rem, 0.8rem + 4.2vw, 5rem); line-height: 0.98; letter-spacing: -0.02em; }
+.s3-word { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.s3-word > span { display: inline-block; transform: translate3d(0, 115%, 0); transition: transform 0.3s var(--ease); }
+.s3-count { display: flex; align-items: center; gap: 0.875rem; margin-top: 1.25rem; font-family: var(--font-mono), ui-monospace, monospace; color: rgb(var(--c-award)); }
+.s3-rule { width: 4.5rem; height: 2px; background: rgb(var(--c-award)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+.s3-line { margin-top: 1rem; max-width: 36ch; font-size: 1.125rem; line-height: 1.5; color: rgb(var(--c-muted)); }
+.hero-3d-services ul { margin-top: 1.5rem; }
+.hero-3d-services ul li { border-top: 1px solid rgb(var(--c-line)); }
+.hero-3d-services ul span { display: block; padding: 0.5rem 0; font-size: 1rem; line-height: 1.35; }
+.hero-3d-services > li[data-on] [data-rise],
+.hero-3d-services > li[data-on] .s3-word > span,
+.hero-3d-services > li[data-on] .s3-rule,
+.hero-3d-services > li[data-on] .s3-ghost {
+  opacity: 1; transform: none;
+  transition-duration: 0.9s; transition-delay: calc(0.55s + var(--d, 0) * 80ms);
+}
+.hero-3d-services > li[data-on] .s3-rule { transition-delay: 0.8s; }
+/* One pass of light down the list: each service is picked out in turn, then all rest. */
+.hero-3d-services > li[data-on] ul span { animation: s3-pick 1.1s var(--ease) calc(1.6s + var(--n) * 0.55s) 1; }
+@keyframes s3-pick { 40%, 60% { color: rgb(var(--c-award)); transform: translateX(10px); } }
+
+/* Where you are in the three services. The fill follows the scroll. */
+.s3-rail {
+  list-style: none; margin: 0; padding: 0; position: absolute; left: 50%; bottom: 1.25rem; width: min(34rem, 60%); transform: translateX(-50%);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem;
+  font-size: 0.8125rem; line-height: 1.3; color: rgb(var(--c-muted)); opacity: 0; transition: opacity 0.4s var(--ease);
+}
+.s3-rail[data-on] { opacity: 1; }
+.s3-rail li { position: relative; padding-top: 0.625rem; border-top: 2px solid rgb(var(--c-line)); transition: color 0.4s var(--ease); }
+.s3-rail li[data-now] { color: rgb(var(--c-ink)); }
+.s3-rail i { position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: rgb(var(--c-award)); transform-origin: left; transform: scaleX(clamp(0, calc((var(--p) - var(--a)) / (var(--b) - var(--a))), 1)); }
+
+@media (max-width: 1023px) {
+  .hero-3d-services > li, .hero-3d-services > li[data-side="right"] { left: 1.25rem; right: 1.25rem; top: auto; bottom: 4.75rem; width: auto; transform: none; }
+  .s3-ghost { font-size: 6rem; bottom: calc(100% - 1.5rem); }
+  .hero-3d-services h2 { font-size: 2rem; }
+  .s3-word { display: inline-block; margin-right: 0.3em; vertical-align: top; }
+  .s3-count { margin-top: 0.625rem; }
+  .s3-line { display: none; }
+  .hero-3d-services ul { margin-top: 0.625rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .hero-3d-services ul span { padding: 0.3125rem 0; font-size: 0.8125rem; }
+  .s3-rail { top: 0.75rem; bottom: auto; width: calc(100% - 2.5rem); font-size: 0.6875rem; }
+}
+/* Short desktop screens: two-column list and no sentence, so the panel fits. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .s3-line { display: none; }
+  .hero-3d-services h2 { font-size: 3rem; }
+  .hero-3d-services ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-top: 1rem; }
+}

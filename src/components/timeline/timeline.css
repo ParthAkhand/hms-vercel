@@ -1,0 +1,64 @@
+/* Timeline (variant A). Default: a plain list. html.motion + tall screen: the frame pins and one card shows at a time. */
+.tl { padding-block: 5rem; }
+@media (min-width: 768px) { .tl { padding-block: 7rem; } }
+.tl-canvas { display: none; }
+
+.tl[data-mode="pinned"] { padding-block: 0; height: calc((var(--n) + 1) * 100svh); }
+.tl[data-mode="pinned"] .tl-frame {
+  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); height: calc(100dvh - var(--header-h)); overflow: hidden;
+  background: rgb(var(--c-deep));
+}
+.tl[data-mode="pinned"] .tl-canvas { display: block; position: absolute; inset: 0; }
+.tl[data-mode="pinned"] .tl-wrap { position: relative; height: 100%; display: flex; flex-direction: column; pointer-events: none; }
+.tl[data-mode="pinned"] .tl-head {
+  align-self: flex-start; margin-top: 1rem; padding: 0.5rem 1rem; border-radius: 9999px;
+  background: rgb(var(--c-bg) / 0.78); backdrop-filter: blur(8px);
+}
+.tl[data-mode="pinned"] .tl-head h2 { font-size: var(--fs-md, 1.125rem); }
+.tl[data-mode="pinned"] .tl-list { position: relative; flex: 1; margin-top: 0; border: 0; }
+.tl[data-mode="pinned"] .tl-item {
+  position: absolute; inset: 0; display: block; padding: 0;
+  opacity: 0; transform: translateY(var(--lift)); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.tl[data-mode="pinned"] .tl-item[data-on] { opacity: 1; transform: none; }
+.tl[data-mode="pinned"] .tl-card {
+  position: absolute; left: 0; bottom: 4rem; display: block; width: min(30rem, 100%);
+  padding: 1.25rem 1.5rem; border: 1px solid rgb(var(--c-line-strong)); border-radius: 16px;
+  background: rgb(var(--c-bg) / 0.86); backdrop-filter: blur(10px);
+}
+.tl[data-mode="pinned"] .tl-dot { display: none; }
+/* CC BY 3.0 asks for credit where the models are shown. */
+.tl[data-mode="pinned"] .tl-credit { position: absolute; right: 0; bottom: 0.5rem; margin: 0; padding: 0.2rem 0.6rem; border-radius: 9999px; background: rgb(var(--c-bg) / 0.7); }
+
+/* The photographs: one panel per stop, a large photo with one or two smaller below it. */
+.tl-prints { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; max-width: 26rem; align-content: start; }
+.tl-print { position: relative; margin: 0; min-height: 0; overflow: hidden; border: 4px solid #fff; border-radius: 10px; background: #fff; box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); }
+.tl-print:first-child, .tl-print:nth-child(2):last-child { grid-column: 1 / -1; }
+.tl-print img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.tl-stamp { position: absolute; left: 0.6rem; top: 0.6rem; padding: 0.15rem 0.7rem; border-radius: 9999px; background: rgb(var(--c-accent)); color: rgb(var(--c-accent-ink)); font: 700 0.9375rem/1.5 var(--font-mono, monospace); letter-spacing: 0.06em; }
+.tl-count { display: none; }
+/* Pinned: the panel sits in the sky, clear of the vehicle and the road, and its photos rise in one after the other. */
+.tl[data-mode="pinned"] .tl-prints {
+  position: absolute; right: 0; top: 1rem; max-width: none; aspect-ratio: 5 / 4; grid-template-rows: 3fr 2fr;
+  width: min(36rem, 34vw, calc((100svh - var(--header-h)) * 0.62));
+}
+/* The photos clear the sky as the plane takes off at the end. */
+.tl[data-mode="pinned"] .tl-prints { opacity: clamp(0, calc(1.25 - var(--fly, 0) * 2.5), 1); }
+.tl[data-mode="pinned"] .tl-print { opacity: 0; transform: translateY(1rem) scale(0.96); transition: opacity 0.35s var(--ease), transform 0.45s var(--ease); }
+.tl[data-mode="pinned"] .tl-item[data-on] .tl-print { opacity: 1; transform: none; }
+.tl[data-mode="pinned"] .tl-print:nth-child(2) { transition-delay: 0.1s; }
+.tl[data-mode="pinned"] .tl-print:nth-child(3) { transition-delay: 0.2s; }
+.tl[data-mode="pinned"] .tl-count { display: block; position: absolute; right: 1.25rem; top: 1.1rem; font: 500 0.8125rem/1 var(--font-mono, monospace); color: rgb(var(--c-muted)); }
+
+/* Route line: fills as the journey goes on, one dot per stop. */
+.tl-route { display: none; }
+.tl[data-mode="pinned"] .tl-route { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: rgb(var(--c-line-strong)); }
+.tl-route i { position: absolute; inset: 0; background: rgb(var(--c-accent)); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.tl-route b { position: absolute; top: -2px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: rgb(var(--c-accent)); }
+@media (max-width: 767px) {
+  .tl[data-mode="pinned"] .tl-card { padding: 1rem 1.1rem; bottom: 6rem; }
+  .tl[data-mode="pinned"] .tl-credit { right: 0.75rem; left: 0.75rem; }
+  .tl[data-mode="pinned"] .tl-card p { font-size: 0.9375rem; }
+  .tl[data-mode="pinned"] .tl-prints { left: 0.5rem; right: 0.5rem; top: 3.5rem; width: auto; aspect-ratio: 16 / 9; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .tl[data-mode="pinned"] .tl-print:nth-child(n + 2) { display: none; }
+}

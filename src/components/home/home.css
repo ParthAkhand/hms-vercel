@@ -1,0 +1,13 @@
+/* Home sections. Tokens from motion.css only; only transform and opacity animate. */
+
+/* Who we serve */
+.serve-spot {
+  position: absolute; left: 50%; top: 50%; width: 30rem; height: 30rem; margin: -15rem 0 0 -15rem; border-radius: 9999px;
+  pointer-events: none; opacity: 0; transition: opacity var(--dur-base) var(--ease);
+  background: radial-gradient(closest-side, rgb(var(--c-glow-a) / 0.3), transparent);
+}
+.serve-list:hover .serve-spot { opacity: 1; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .serve-spot { display: none; } }
+.serve-arrow { transition: transform var(--dur-fast) var(--ease); }
+.serve-row:hover .serve-arrow, .serve-row:focus-visible .serve-arrow { transform: translateX(8px); }
+.serve-row:hover > span:first-child, .serve-row:focus-visible > span:first-child { color: rgb(var(--c-accent-text)); }

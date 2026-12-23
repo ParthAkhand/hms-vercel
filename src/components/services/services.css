@@ -1,0 +1,33 @@
+/* Services page. Tokens from motion.css only; only transform and opacity animate. */
+
+/* Hero glow drift (ambient, slow: 14 x --dur-hero). The gradient is static; the span moves. */
+.svc-glow {
+  position: absolute; border-radius: 9999px; pointer-events: none;
+  animation: svc-drift calc(var(--dur-hero) * 14) var(--ease-in-out) infinite alternate;
+}
+.svc-glow--a { width: 40rem; height: 40rem; left: -10rem; top: -14rem; background: radial-gradient(closest-side, rgb(var(--c-glow-a) / 0.28), transparent); }
+.svc-glow--b { width: 32rem; height: 32rem; right: -8rem; bottom: -12rem; animation-delay: calc(var(--dur-hero) * -7); background: radial-gradient(closest-side, rgb(var(--c-glow-b) / 0.18), transparent); }
+@keyframes svc-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(6rem, 3rem, 0); } }
+
+/* Pillar panels */
+.panels { display: grid; gap: 1.5rem; }
+.panel { transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+.panel__detail { transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+@media (min-width: 1024px) { .panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (hover: hover) and (min-width: 1024px) {
+  .panel__detail { opacity: 0; transform: translateY(var(--lift)); }
+  .panel:is(:hover, :focus-within) .panel__detail { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .panel:is(:hover, :focus-within) { transform: scale(1.04); position: relative; z-index: 1; }
+  .panels:has(.panel:is(:hover, :focus-within)) .panel:not(:is(:hover, :focus-within)) { opacity: 0.8; transform: scale(0.98); }
+}
+
+/* Buyer sheets: pinned only when SheetStack sets data-stack (>=1024x760, html.motion, and the sheet fits). */
+.sheet { transform-origin: top center; }
+.sheet[data-stack] { position: sticky; top: calc(var(--header-h) + var(--bar-h) + var(--lip, 0px)); }
+
+/* Pinned pillar labels: wide screens with motion only; plain headings otherwise. */
+@media (min-width: 1024px) {
+  .motion .cat-label { position: sticky; top: calc(var(--header-h) + var(--bar-h) + 16px); align-self: start; }
+}

@@ -1,0 +1,37 @@
+reference/
+node_modules/
+.next/
+.next-dev/
+out/
+.env*.local
+*.tsbuildinfo
+graphify-out/
+.graphifyignore
+
+docs/diagrams
+docs/
+reference/
+# local-only notes and tooling
+__pycache__/
+.impeccable/
+/DESIGN.md
+/PRODUCT.md
+/ROADMAP.md
+/ORIGINAL-SITE-ANALYSIS.md
+/skills.md
+/timeline.md
+/timeline-realism.md
+
+# tooling and editor files (removed from git earlier, or never wanted)
+.claude/
+.vscode/
+.idea/
+.vercel/
+blender/out/
+*.blend
+*.blend1
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.fbx
