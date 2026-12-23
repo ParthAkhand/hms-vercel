@@ -21,7 +21,6 @@ export const PEOPLE: Person[] = [
       "Works with government institutions, urban local bodies and private organisations to build scalable, measurable, execution-driven solutions.",
     ],
   },
-  { id: "rajie-negi", level: 1, name: "Rajie Negi", title: "Director", photo: "/people/rajie-negi.jpg", linkedin: li("rajie-negi-018b581b8") },
   { id: "manu-sharma", level: 2, name: "Captain Manu Sharma", title: "VP Operations", photo: "/people/manu-sharma.jpg", linkedin: li("captain-manu-sharma-a05253302") },
   {
     id: "nitin-bhatnagar", level: 2, name: "Colonel Nitin Bhatnagar", title: "Consultant, Swachh Bharat Mission and Integrated Facilities Management",
